@@ -2,6 +2,8 @@
 
 Windows tray app for adding English vocabulary to Anki with a Turkish translation and an English example.
 
+Download autoanki.exe from the [latest Windows release](https://github.com/NeoAcar/auto-anki/releases/latest).
+
 Press **Ctrl+Shift+F11** to add selected text. With no copied text, the same shortcut opens the word box. Type a term and press Enter, or click **OCR** to select an area on the screen.
 
 Open Anki Desktop with [AnkiConnect](https://ankiweb.net/shared/info/2055492159), choose a deck in AutoAnki, select a provider, and save your settings. OCR runs on the machine and needs Windows English OCR support. Copying requires an app that supports Ctrl+C.
