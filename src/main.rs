@@ -470,12 +470,20 @@ async fn process(app: &AppHandle, input: &str, draft: Option<Card>) -> Result<()
         let remote = match settings.provider {
             Provider::Local => None,
             Provider::Chatgpt => Some(state.chatgpt.card(&term).await),
-            Provider::Gemini => Some(match dpapi_secret(&state.directory.join("gemini.dat"), None) {
-                Ok(secret) => services::gemini(
-                    &state.http, &secret.unwrap_or_default(), &settings.model, &term,
-                ).await,
-                Err(error) => Err(error),
-            }),
+            Provider::Gemini => Some(
+                match dpapi_secret(&state.directory.join("gemini.dat"), None) {
+                    Ok(secret) => {
+                        services::gemini(
+                            &state.http,
+                            &secret.unwrap_or_default(),
+                            &settings.model,
+                            &term,
+                        )
+                        .await
+                    }
+                    Err(error) => Err(error),
+                },
+            ),
         };
         if let Some(Ok(card)) = remote {
             card
@@ -537,7 +545,11 @@ async fn process(app: &AppHandle, input: &str, draft: Option<Card>) -> Result<()
     if let Ok(w) = window(app, "entry") {
         let _ = w.hide();
     }
-    let title = if used_fallback { "Anki’ye eklendi · Offline" } else { "Anki’ye eklendi" };
+    let title = if used_fallback {
+        "Anki’ye eklendi · Offline"
+    } else {
+        "Anki’ye eklendi"
+    };
     notify(app, title, &term, &card.translation, false);
     Ok(())
 }
