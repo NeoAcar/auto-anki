@@ -1,0 +1,18 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AutoAnki",
+  "version": "2.0.0",
+  "identifier": "io.github.neoacar.autoanki",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      { "label": "main", "title": "AutoAnki", "width": 575, "height": 480, "minWidth": 420, "minHeight": 430, "visible": false, "create": false, "center": true },
+      { "label": "entry", "title": "Kelime ekle", "width": 390, "height": 54, "resizable": false, "minimizable": false, "maximizable": false, "visible": false, "create": false, "center": true, "alwaysOnTop": true, "skipTaskbar": true },
+      { "label": "capture", "title": "AutoAnki · OCR", "width": 400, "height": 300, "decorations": false, "resizable": false, "visible": false, "create": false, "alwaysOnTop": true, "skipTaskbar": true, "shadow": false },
+      { "label": "toast", "title": "AutoAnki · Bildirim", "width": 365, "height": 105, "decorations": false, "resizable": false, "visible": false, "create": false, "alwaysOnTop": true, "skipTaskbar": true, "shadow": false, "focus": false, "focusable": false }
+    ],
+    "security": { "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' blob:; style-src 'self'; script-src 'self'" }
+  },
+  "bundle": { "active": false }
+}

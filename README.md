@@ -1,82 +1,30 @@
 # AutoAnki
 
-AutoAnki is a native Windows tray app that turns highlighted English words or short phrases into Anki vocabulary cards. Select text in Chrome, YouTube, WhatsApp, Notepad, or another copy-capable app and press the configured shortcut.
+Windows tray app for adding English vocabulary to Anki with a Turkish translation and an English example.
 
-The generated card contains:
+Press **Ctrl+Shift+F11** to add selected text. With no copied text, the same shortcut opens the word box. Type a term and press Enter, or click **OCR** to select an area on the screen.
 
-- Front: selected word or phrase
-- Back: Turkish translation and one natural B1–B2 English example sentence
+Open Anki Desktop with [AnkiConnect](https://ankiweb.net/shared/info/2055492159), choose a deck in AutoAnki, select a provider, and save your settings. OCR runs on the machine and needs Windows English OCR support. Copying requires an app that supports Ctrl+C.
 
-## Requirements
+Download the dictionary data once from Settings. **Sözlük (Offline)** works as a standalone engine and automatically takes over if ChatGPT or Gemini fails. If an entry or example is missing, AutoAnki opens the card editor with any fields it could fill. Dictionary lookups are exact and the example search matches spelling, so their senses can differ. Phrases without a reviewed example open the editor.
 
-- Windows 10 or 11, x64
-- Anki Desktop running while cards are added
-- [AnkiConnect](https://ankiweb.net/shared/info/2055492159) installed in Anki
-- A free [Google AI Studio Gemini API key](https://aistudio.google.com/app/apikey)
-- Internet access for MyMemory and Gemini
+The Rust rewrite stores its data separately from the WinForms app. Quit the WinForms app before assigning the same global shortcuts to both versions. Enable Windows startup from the executable's permanent location if desired.
 
-## Download the Windows app
+To use an eligible [ChatGPT plan](https://developers.openai.com/siwc/token-sharing-open-source), select **ChatGPT aboneliği**, click **ChatGPT ile bağlan**, authorize in your browser, and save. AutoAnki uses the lowest-cost supported model available to the account, starting with GPT-6 Luna at reasoning effort none. The account's plan allowance applies, and AutoAnki protects its tokens with Windows DPAPI. For Google, select **Gemini API** and enter the key for an [AI Studio project](https://aistudio.google.com/docs/get-started).
 
-Download the latest `AutoAnki-v*-win-x64.zip` from the [GitHub Releases page](https://github.com/NeoAcar/auto-anki/releases/latest), extract it, and run:
+## Build
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\Install-AutoAnki.ps1
-```
+From this directory on Windows x64 with the MSVC C++ Build Tools and WebView2 installed:
 
-The release is self-contained, so users do not need to install .NET. AutoAnki is not code-signed yet, so Windows SmartScreen may show an Unknown Publisher warning. Review the source or build it locally if desired.
+    cargo test --locked
+    cargo build --locked --release
 
-## Build and install
+The executable is at target\release\autoanki.exe. It does not need .NET.
 
-The repository targets .NET 8. Run from PowerShell:
+## Local language data
 
-```powershell
-.\scripts\install.ps1
-```
+- [WikDict](https://www.wikdict.com/page/download), English–Turkish snapshot 2026-11. Wiktionary contributors via DBnary, Creative Commons Attribution-ShareAlike.
+- [FreeDict](https://freedict.org/downloads/), English–Turkish 0.3. GNU GPL v2.0 or later. Used for entries missing from WikDict.
+- [Tatoeba](https://tatoeba.org/en/downloads), English CC0 export. CC0 1.0.
 
-This runs all tests, creates a self-contained single-file executable, installs it under `%LOCALAPPDATA%\AutoAnki\app`, adds a Start Menu shortcut, and starts the first-run wizard. Keep Anki open during setup.
-
-For development:
-
-```powershell
-dotnet test .\AutoAnki.sln
-dotnet run --project .\src\AutoAnki.App\AutoAnki.App.csproj
-```
-
-To uninstall while preserving settings:
-
-```powershell
-.\scripts\uninstall.ps1
-```
-
-To remove settings and encrypted credentials as well:
-
-```powershell
-.\scripts\uninstall.ps1 -RemoveUserData
-```
-
-## Day-to-day use
-
-1. Keep Anki Desktop open.
-2. Highlight one English word or a phrase up to 12 words/120 characters.
-3. Press the copy shortcut (`Ctrl+Shift+F12` by default).
-4. If the text cannot be copied (for example, a video subtitle), press the OCR shortcut (`Ctrl+Shift+F10` by default), drag over the text, and choose the recognized word or phrase.
-5. If neither is convenient, press the manual-entry shortcut (`Ctrl+Shift+F9` by default) and type it.
-6. Wait for the visible AutoAnki popup and sound confirming the card was added.
-
-Right-click the tray icon to add the current selection, change settings, test connections, pause the shortcut, or exit.
-
-If another application already owns a shortcut, choose a different one in Settings. OCR runs locally through Windows English OCR; install the English language/OCR pack in Windows Settings if AutoAnki reports that no OCR language is available.
-
-## Providers
-
-AutoAnki checks Anki and duplicates before making internet requests. Gemini generates the example sentence and Turkish translation. MyMemory remains a fallback if Gemini returns no translation. `gemini-3.5-flash-lite` is the default, with another Flash-Lite model used if capacity errors occur.
-
-## Privacy and limitations
-
-The selected term is sent to MyMemory and Google Gemini. The Gemini key is encrypted with Windows DPAPI for the current user. Logs contain error categories but not selected text, card content, clipboard data, or keys.
-
-Capture uses the foreground application's normal Copy command, or a local full-screen OCR selection overlay when copying is unavailable. OCR cannot read text that is too small, blurred, or hidden behind protected/UAC screens. Password fields, protected content, and apps running at a higher privilege level than AutoAnki may still block capture. If Anki is closed, the card is not queued.
-
-## License
-
-[MIT](LICENSE)
+The app downloads these separately from their publishers.

@@ -1,0 +1,38 @@
+[package]
+name = "autoanki"
+version = "2.0.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22"
+bzip2 = "0.6"
+getrandom = "0.4"
+html-escape = "0.2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+jsonwebtoken = { version = "9.3", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "blocking"] }
+roxmltree = "0.21"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tokio = { version = "1", features = ["time", "net", "io-util", "sync"] }
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+uuid = { version = "1", features = ["v4"] }
+windows = { version = "0.62", features = [
+  "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams",
+  "Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Security_Cryptography",
+  "Win32_System_DataExchange", "Win32_System_Memory",
+  "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
+xz2 = "0.1"
+
+[build-dependencies]
+tauri-build = "2"
+image = { version = "0.25", default-features = false, features = ["ico", "png"] }

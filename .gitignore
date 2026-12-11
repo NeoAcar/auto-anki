@@ -1,10 +1,5 @@
-bin/
-obj/
-artifacts/
-.vs/
-*.user
-*.suo
-TestResults/
-*.log
-secrets.dat
-settings.json
+/target/
+/data-cache/
+/.env*
+/icons/
+/gen/
